@@ -5,6 +5,11 @@ let userId = 0;
 let firstName = "";
 let lastName = "";
 
+function isValidColor(name)
+{
+	return typeof name === "string" && name.trim().length > 0;
+}
+
 function doLogin()
 {
 	userId = 0;
@@ -113,7 +118,12 @@ function addColor()
 	let newColor = document.getElementById("colorText").value;
 	document.getElementById("colorAddResult").innerHTML = "";
 
-	let tmp = {color:newColor,userId,userId};
+	if( !isValidColor(newColor) ){
+		document.getElementById("colorAddResult").innerHTML = "Please enter a color";
+		return;
+	}
+
+	let tmp = {color:newColor,userId:userId};
 	let jsonPayload = JSON.stringify( tmp );
 
 	let url = urlBase + '/AddColor.' + extension;
@@ -182,4 +192,9 @@ function searchColor()
 		document.getElementById("colorSearchResult").innerHTML = err.message;
 	}
 	
+}
+
+if( typeof module !== "undefined" )
+{
+	module.exports = { isValidColor, doLogin, addColor, searchColor };
 }

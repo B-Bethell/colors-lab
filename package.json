@@ -5,13 +5,20 @@
   "scripts": {
     "lint:html": "htmlhint \"public/**/*.html\"",
     "lint:css": "stylelint \"public/**/*.css\"",
-    "lint:js": "eslint \"public/js/**/*.js\""
+    "lint:js": "eslint \"public/js/**/*.js\"",
+    "test": "jest"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "testMatch": ["<rootDir>/tests/*.test.js"]
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",
     "eslint": "^9.0.0",
     "globals": "^15.0.0",
     "htmlhint": "^1.1.4",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
     "stylelint": "^16.0.0",
     "stylelint-config-standard": "^36.0.0"
   }
